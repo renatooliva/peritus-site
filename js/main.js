@@ -1,8 +1,6 @@
-/* Peritus: página temporária. Três comportamentos, cada um isolado na sua função. */
+/* Peritus: página temporária. Quatro comportamentos, cada um isolado na sua função. */
 (function () {
   'use strict';
-
-  var movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Ano do rodapé sempre em dia. */
   function atualizarAno() {
@@ -59,17 +57,33 @@
     setTimeout(digitar, 700);
   }
 
-  /* Parallax leve na rolagem, só com duas colunas (no celular a cena cobriria o texto). */
-  function ligarParallax() {
-    var camadas = document.querySelectorAll('[data-par]');
-    if (movimentoReduzido || !camadas.length) { return; }
-
+  /* Escudo: inclina acompanhando o mouse. O CSS lê --mx e --my (de -1 a 1). */
+  function inclinarEscudo() {
+    var raiz = document.documentElement;
     var quadro = 0;
+
+    window.addEventListener('mousemove', function (evento) {
+      cancelAnimationFrame(quadro);
+      quadro = requestAnimationFrame(function () {
+        raiz.style.setProperty('--mx', ((evento.clientX / window.innerWidth) * 2 - 1).toFixed(3));
+        raiz.style.setProperty('--my', ((evento.clientY / window.innerHeight) * 2 - 1).toFixed(3));
+      });
+    });
+  }
+
+  /* Rolagem: parallax leve das camadas e giro do escudo (--hp, de 0 a 1).
+     Parallax só com duas colunas: no celular a cena cobriria o texto. */
+  function animarNaRolagem() {
+    var raiz = document.documentElement;
+    var camadas = document.querySelectorAll('[data-par]');
+    var quadro = 0;
+
     function aoRolar() {
       cancelAnimationFrame(quadro);
       quadro = requestAnimationFrame(function () {
         var y = window.scrollY || 0;
         var duasColunas = window.innerWidth >= 920;
+        raiz.style.setProperty('--hp', Math.min(1, y / window.innerHeight).toFixed(3));
         camadas.forEach(function (camada) {
           var fator = parseFloat(camada.getAttribute('data-par')) || 0;
           camada.style.translate = duasColunas ? '0 ' + (y * fator).toFixed(1) + 'px' : '';
@@ -83,5 +97,6 @@
 
   atualizarAno();
   digitarSituacoes();
-  ligarParallax();
+  inclinarEscudo();
+  animarNaRolagem();
 })();
