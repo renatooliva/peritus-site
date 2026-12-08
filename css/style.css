@@ -1,0 +1,599 @@
+/* Peritus: página temporária (hero do site).
+   Ordem: fontes, variáveis, base, cabeçalho, hero, rodapé, animações. */
+
+/* ======================================================================
+   Fontes (hospedadas aqui, subconjunto latin)
+   ====================================================================== */
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Special Elite";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/special-elite-latin.woff2") format("woff2");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ======================================================================
+   Variáveis
+   ====================================================================== */
+
+:root {
+  --container: 1280px;
+  --bg: #0B0F17;
+  --line: #1E293B;
+  --line-2: #334155;
+  --cyan: #00A3E0;
+  --cyan-2: #38BDF8;
+  --cyan-3: #7DD3FC;
+  --cyan-bg: #082F49;
+  --amber: #F59E0B;
+  --tx: #F8FAFC;
+  --tx-2: #94A3B8;
+  --tx-3: #64748B;
+  --tx-soft: #CBD5E1;
+  --sans: Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif: "Special Elite","Iowan Old Style",Georgia,serif;
+  --mx: 0;
+  --my: 0;
+  --hp: 0;
+}
+
+/* ======================================================================
+   Base
+   ====================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0px;
+  background: var(--bg);
+  color: var(--tx);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a {
+  color: var(--cyan-2);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--cyan-3);
+}
+
+::selection {
+  background: var(--cyan-bg);
+  color: var(--tx);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0px, 0px, 0px, 0px);
+  white-space: nowrap;
+  border: 0px;
+}
+
+/* ======================================================================
+   Cabeçalho
+   ====================================================================== */
+
+.header {
+  position: sticky;
+  top: 0px;
+  z-index: 50;
+  background: rgba(11, 15, 23, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header .wrap {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.brand picture {
+  display: flex;
+}
+
+.brand img {
+  height: 34px;
+  width: auto;
+}
+
+.brand span {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line-2);
+  padding-left: 14px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--tx-2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 920px) and (max-width: 1119px) {
+  .brand span {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand span {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .header .wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+    gap: 12px;
+  }
+
+  .brand img {
+    height: 30px;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand img {
+    height: 42px;
+  }
+}
+
+@media (max-width: 359px) {
+  .brand img {
+    height: 36px;
+  }
+}
+
+/* ======================================================================
+   Hero: fundo e grade
+   ====================================================================== */
+
+.glow {
+  position: absolute;
+  inset: 0px;
+  pointer-events: none;
+  background: radial-gradient(600px 420px at 22% 18%, rgba(37, 56, 140, 0.2), transparent 70%), radial-gradient(640px 480px at 75% 40%, rgba(8, 90, 110, 0.18), transparent 70%);
+}
+
+.floor {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -40px;
+  height: 360px;
+  pointer-events: none;
+  perspective: 600px;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+}
+
+.floor > div {
+  position: absolute;
+  inset: 0px;
+  transform: rotateX(68deg);
+  transform-origin: center bottom;
+  background-image: linear-gradient(rgba(0, 163, 224, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 163, 224, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: 9s linear 0s infinite normal none running pz-grid;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 48px;
+  align-items: center;
+  padding-top: 56px;
+  padding-bottom: 96px;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* ======================================================================
+   Hero: texto
+   ====================================================================== */
+
+.rise {
+  animation: 0.8s ease 0s 1 normal both running pz-rise;
+}
+
+.d1 {
+  animation-delay: 0.05s;
+}
+
+.d2 {
+  animation-delay: 0.15s;
+}
+
+.d5 {
+  animation-delay: 0.45s;
+}
+
+.h1 {
+  margin: 0px;
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.h1.xl {
+  font-size: clamp(40px, 5.6vw, 68px);
+  line-height: 1.04;
+}
+
+.grad {
+  background: linear-gradient(100deg, rgb(140, 201, 227) 0%, rgb(228, 238, 243) 85%) text;
+  color: transparent;
+}
+
+.pill {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: rgba(17, 24, 39, 0.6);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--tx-soft);
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+@media (max-width: 560px) {
+  .pill {
+    white-space: normal;
+  }
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  flex-shrink: 0;
+}
+
+/* ======================================================================
+   Hero: "Qual é a sua situação?"
+   ====================================================================== */
+
+.situacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: clamp(28px, 5vh, 56px);
+}
+
+.situacoes-titulo {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(200, 166, 90);
+}
+
+.digitando {
+  display: block;
+  max-width: 600px;
+  color: rgb(239, 230, 210);
+}
+
+.digitando-texto {
+  display: block;
+  min-height: 2.5em;
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: rgb(239, 230, 210);
+  transition: color 0.25s;
+}
+
+.cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.95em;
+  margin-left: 4px;
+  vertical-align: -0.1em;
+  border-radius: 1px;
+  background: rgb(235, 203, 122);
+  animation: 1s steps(1) 0s infinite normal none running pz-cursor;
+}
+
+.digitando.ativo .cursor {
+  animation: auto ease 0s 1 normal none running none;
+}
+
+@media (min-width: 920px) {
+  .digitando {
+    max-width: none;
+    width: max-content;
+  }
+
+  .digitando-texto {
+    min-height: 1.3em;
+    white-space: nowrap;
+  }
+}
+
+/* ======================================================================
+   Hero: cena do escudo
+   ====================================================================== */
+
+.scene {
+  position: relative;
+  height: 560px;
+  perspective: 1400px;
+  align-self: start;
+}
+
+.scene-stage {
+  position: absolute;
+  inset: 0px;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease-out;
+  transform: rotateX(calc(var(--my) * -9deg + var(--hp) * 18deg)) rotateY(calc(var(--mx) * 13deg + var(--hp) * -22deg)) scale(calc(1 - var(--hp) * .12));
+}
+
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 0px;
+  height: 0px;
+  transform-style: preserve-3d;
+  transform: rotateX(74deg) translateZ(-120px);
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.ring .node {
+  position: absolute;
+  left: 50%;
+  border-radius: 50%;
+}
+
+.r1 {
+  left: -250px;
+  top: -250px;
+  width: 500px;
+  height: 500px;
+  border: 1px solid rgba(0, 163, 224, 0.28);
+  animation: 40s linear 0s infinite normal none running pz-spin;
+}
+
+.r1 .node {
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--cyan);
+  box-shadow: 0 0 16px var(--cyan);
+}
+
+.r2 {
+  left: -190px;
+  top: -190px;
+  width: 380px;
+  height: 380px;
+  border: 1px dashed rgba(56, 189, 248, 0.35);
+  animation: 28s linear 0s infinite normal none running pz-spin-r;
+}
+
+.r2 .node {
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background: var(--amber);
+  box-shadow: 0 0 14px var(--amber);
+}
+
+.r3 {
+  left: -130px;
+  top: -130px;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(0, 163, 224, 0.18);
+  background: radial-gradient(circle, rgba(0, 163, 224, 0.18), transparent 70%);
+}
+
+.shield {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 286px;
+  margin: -150px 0px 0px -120px;
+  transform: translateZ(60px);
+  transform-style: preserve-3d;
+}
+
+.shield-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: 6s ease-in-out 0s infinite normal none running pz-float;
+}
+
+.shield img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(rgba(0, 163, 224, 0.35) 0px 0px 40px) drop-shadow(rgba(0, 0, 0, 0.6) 0px 30px 40px);
+}
+
+.scanline {
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgb(56, 189, 248), transparent);
+  box-shadow: rgba(56, 189, 248, 0.7) 0px 0px 18px 2px;
+  animation: 3.6s ease-in-out 0s infinite normal none running pz-scan;
+  z-index: 2;
+}
+
+@media (max-width: 560px) {
+  .scene {
+    height: 420px;
+  }
+}
+
+@media (max-width: 767px) {
+  .scene {
+    display: none;
+  }
+}
+
+/* ======================================================================
+   Página temporária: aviso de lançamento e rodapé
+   ====================================================================== */
+
+.hero {
+  min-height: calc(100svh - 64px);
+}
+
+.hero-grid {
+  padding-top: 72px;
+}
+
+.em-breve {
+  margin: clamp(24px, 4vh, 40px) 0 0;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tx-2);
+}
+
+.em-breve strong {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.rodape {
+  padding: 22px 0 max(22px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--tx-2);
+  text-align: center;
+}
+
+/* ======================================================================
+   Animações
+   ====================================================================== */
+
+@keyframes pz-spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pz-spin-r {
+  100% { transform: rotate(-360deg); }
+}
+
+@keyframes pz-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes pz-scan {
+  0% { top: 6%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 90%; opacity: 0; }
+}
+
+@keyframes pz-grid {
+  100% { background-position: 0px 64px; }
+}
+
+@keyframes pz-rise {
+  0% { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes pz-cursor {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
