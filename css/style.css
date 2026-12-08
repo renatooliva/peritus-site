@@ -220,11 +220,20 @@ img {
 .floor > div {
   position: absolute;
   inset: 0px;
+  overflow: hidden;
   transform: rotateX(68deg);
   transform-origin: center bottom;
+}
+
+/* A grade desliza por transform: o navegador move a camada, não redesenha. */
+.floor > div::before {
+  content: "";
+  position: absolute;
+  inset: -64px 0px 0px;
   background-image: linear-gradient(rgba(0, 163, 224, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 163, 224, 0.07) 1px, transparent 1px);
   background-size: 64px 64px;
-  animation: 9s linear 0s infinite normal none running pz-grid;
+  will-change: transform;
+  animation: pz-grid 9s linear infinite;
 }
 
 .hero {
@@ -484,6 +493,7 @@ img {
   position: relative;
   width: 100%;
   height: 100%;
+  will-change: transform;
   animation: 6s ease-in-out 0s infinite normal none running pz-float;
 }
 
@@ -500,7 +510,9 @@ img {
   right: -14%;
   height: 2px;
   background: linear-gradient(90deg, transparent, rgb(56, 189, 248), transparent);
+  top: 6%;
   box-shadow: rgba(56, 189, 248, 0.7) 0px 0px 18px 2px;
+  will-change: transform, opacity;
   animation: 3.6s ease-in-out 0s infinite normal none running pz-scan;
   z-index: 2;
 }
@@ -651,14 +663,14 @@ img {
 }
 
 @keyframes pz-scan {
-  0% { top: 6%; opacity: 0; }
+  0% { transform: translateY(0px); opacity: 0; }
   12% { opacity: 1; }
   88% { opacity: 1; }
-  100% { top: 90%; opacity: 0; }
+  100% { transform: translateY(240px); opacity: 0; }
 }
 
 @keyframes pz-grid {
-  100% { background-position: 0px 64px; }
+  100% { transform: translateY(64px); }
 }
 
 @keyframes pz-rise {
