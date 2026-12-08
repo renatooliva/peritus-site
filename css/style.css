@@ -575,64 +575,6 @@ img {
   color: var(--tx-2);
 }
 
-/* Três garantias da plataforma, abaixo do hero */
-.garantias {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  margin-top: clamp(40px, 7vh, 72px);
-  margin-bottom: clamp(32px, 6vh, 64px);
-  padding-block: 0;
-  list-style: none;
-}
-
-@media (min-width: 900px) {
-  .garantias {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.garantia {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px 14px;
-  align-items: center;
-  padding: 18px 20px;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(17, 24, 39, 0.72), rgba(11, 15, 23, 0.72));
-  backdrop-filter: blur(8px);
-  transition: border-color 0.25s ease, transform 0.25s ease;
-}
-
-.garantia:hover {
-  border-color: var(--line-2);
-  transform: translateY(-3px);
-}
-
-.garantia-icone {
-  grid-row: span 2;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--cyan-bg);
-  color: var(--cyan-2);
-}
-
-.garantia-titulo {
-  font-weight: 600;
-  color: var(--tx);
-}
-
-.garantia-texto {
-  font-size: 14px;
-  color: var(--tx-2);
-}
-
 .rodape {
   padding: 22px 0 max(22px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
