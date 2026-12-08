@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada · Peritus</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0b0f17">
+  <!-- Qualquer link de descadastro cai na página de descadastro; o resto volta ao início. -->
+  <script>
+    location.replace(location.pathname.indexOf('/descadastro/') === 0 ? '/descadastro/' : '/');
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main>
+  <section class="hero aviso">
+    <div class="wrap aviso-corpo">
+      <h1 class="h1">Página não encontrada</h1>
+      <a class="aviso-botao" href="/">Ir para o site →</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -584,6 +584,56 @@ img {
 }
 
 /* ======================================================================
+   Página de aviso (descadastro, não encontrada)
+   ====================================================================== */
+
+.aviso {
+  display: flex;
+  align-items: center;
+}
+
+.aviso-corpo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding-top: 56px;
+  padding-bottom: 96px;
+  text-align: center;
+}
+
+.aviso-texto {
+  margin: 0;
+  max-width: 520px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--tx-soft);
+}
+
+.aviso-botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: #04121c;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.aviso-botao:hover {
+  background: var(--cyan-2);
+  color: #04121c;
+}
+
+.aviso-botao:focus-visible {
+  outline: 2px solid var(--cyan-3);
+  outline-offset: 3px;
+}
+
+/* ======================================================================
    Animações
    ====================================================================== */
 
